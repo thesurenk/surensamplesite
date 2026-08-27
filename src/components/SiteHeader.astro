@@ -1,0 +1,75 @@
+---
+import { navigation } from "../data/navigation";
+---
+
+<header class="site-header">
+	<div class="site-header__inner">
+		<a href="/" class="site-header__brand">
+			<span class="site-header__logo" aria-hidden="true">
+				<svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+					<circle cx="11" cy="11" r="9" stroke="currentColor" stroke-width="3"></circle>
+					<path
+						d="M11 4.5C14.59 4.5 17.5 7.41 17.5 11C17.5 14.59 14.59 17.5 11 17.5V4.5Z"
+						fill="currentColor"></path>
+				</svg>
+			</span>
+			<span class="site-header__brand-text">{navigation.brand}</span>
+		</a>
+
+		<nav class="site-header__nav" aria-label="Main navigation">
+			<ul class="site-header__menu">
+				{
+					navigation.items.map((item) => (
+						<li class:list={["site-header__item", item.children && "has-dropdown"]}>
+							<a href={item.href} class="site-header__link">
+								{item.label}
+								{item.children && (
+									<svg
+										class="site-header__chevron"
+										width="10"
+										height="6"
+										viewBox="0 0 10 6"
+										aria-hidden="true"
+									>
+										<path
+											d="M1 1L5 5L9 1"
+											stroke="currentColor"
+											stroke-width="1.5"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											fill="none"></path>
+									</svg>
+								)}
+							</a>
+							{item.children && (
+								<ul class="site-header__dropdown">
+									{item.children.map((child) => (
+										<li>
+											<a href={child.href} class="site-header__dropdown-link">
+												{child.label}
+											</a>
+										</li>
+									))}
+								</ul>
+							)}
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+
+		<a href={navigation.cta.href} class="site-header__cta">
+			{navigation.cta.label}
+			<span class="site-header__cta-icon" aria-hidden="true">
+				<svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+					<path
+						d="M1 9L9 1M9 1H3M9 1V7"
+						stroke="currentColor"
+						stroke-width="1.5"
+						stroke-linecap="round"
+						stroke-linejoin="round"></path>
+				</svg>
+			</span>
+		</a>
+	</div>
+</header>
